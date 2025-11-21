@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>全曲リスト | MoodTune</title>
+  <link rel="stylesheet" th:href="@{/songs.css}">
+</head>
+<body>
+  <h1>全曲リスト</h1>
+
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>タイトル</th>
+      <th>アーティスト</th>
+      <th>ムード</th>
+      <th>再生</th>
+    </tr>
+    <tr th:each="song : ${songs}">
+      <td th:text="${song.id}"></td>
+      <td th:text="${song.title}"></td>
+      <td th:text="${song.artist}"></td>
+      <td th:text="${song.mood}"></td>
+      <td><a th:href="${song.url}" target="_blank" class="play-link">▶ 再生</a></td>
+    </tr>
+  </table>
+
+  <a th:href="@{/}" class="return-link">トップに戻る</a>
+
+  <footer>© 2025 MoodTune</footer>
+</body>
+</html>

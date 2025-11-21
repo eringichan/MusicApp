@@ -1,0 +1,67 @@
+body {
+  background: linear-gradient(135deg, #f0f0f0, #d7e1ec);
+  font-family: "Poppins", "Noto Sans JP", sans-serif;
+  text-align: center;
+  color: #333;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+p {
+  margin-bottom: 40px;
+  color: #555;
+}
+
+.mood-btn {
+  display: inline-block;
+  padding: 16px 40px;
+  margin: 10px;
+  font-size: 1.1rem;
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.happy { background: linear-gradient(45deg, #f9d423, #ff4e50); }
+.relax { background: linear-gradient(45deg, #43cea2, #185a9d); }
+.cry   { background: linear-gradient(45deg, #4568dc, #b06ab3); }
+.energy { background: linear-gradient(45deg, #ff512f, #dd2476); }
+
+.mood-btn:hover {
+  opacity: 0.85;
+  transform: translateY(-4px);
+}
+
+.all-songs-link {
+  position: fixed;
+  bottom: 30px;           /* 画面下からの距離 */
+  left: 50%;              /* 中央寄せの起点 */
+  transform: translateX(-50%); /* 真ん中に配置 */
+  padding: 12px 30px;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 30px;
+  color: #333;
+  font-weight: 600;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  z-index: 999; /* 他要素の上に出す */
+}
+
+.all-songs-link:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: translateX(-50%) translateY(-3px);
+}
+

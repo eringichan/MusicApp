@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>MoodTune</title>
+  <link rel="stylesheet" th:href="@{/index.css}">
+</head>
+<body>
+  <h1>MoodTune</h1>
+  <p>今の気分を選んでください</p>
+  <a th:href="@{/songs}" class="all-songs-link">全曲リストを見る</a>
+
+  <div class="mood-buttons">
+    <a href="#" onclick="goToMood('happy')" class="mood-btn happy">😊 Happy</a>
+    <a href="#" onclick="goToMood('relax')" class="mood-btn relax">🌙 Relax</a>
+    <a href="#" onclick="goToMood('cry')" class="mood-btn cry">💧 Cry</a>
+    <a href="#" onclick="goToMood('energy')" class="mood-btn energy">🔥 Energy</a>
+  </div>
+
+  <script>
+    // 一度だけ「無音オーディオ」を確実に再生して、ブラウザの音声許可を取得
+    let audioUnlocked = false;
+    function unlockAudioContext() {
+      if (audioUnlocked) return;
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const buffer = ctx.createBuffer(1, 1, 22050);
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(ctx.destination);
+      source.start(0);
+      ctx.resume().then(() => {
+        audioUnlocked = true;
+        console.log("✅ AudioContext unlocked — 音声再生許可OK");
+      });
+    }
+
+    // ボタンをクリックしたときの処理
+    function goToMood(mood) {
+      unlockAudioContext(); // ← まず音声許可を確実にとる
+
+      const clickSound = new Audio('/click.mp3');
+      clickSound.play().then(() => {
+        // 音の再生完了後にページ遷移
+        window.location.href = `/shuffle?mood=${mood}`;
+      }).catch(err => {
+        console.warn("音が再生できませんでした", err);
+        // それでも遷移は行う
+        window.location.href = `/shuffle?mood=${mood}`;
+      });
+    }
+  </script>
+</body>
+</html>
